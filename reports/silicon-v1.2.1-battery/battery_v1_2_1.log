@@ -1,0 +1,649 @@
+attempting to launch hw_server
+
+****** Xilinx hw_server v2025.1
+  **** Build date : May  6 2025 at 09:15:36
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+****** Xilinx hw_server v2025.1
+
+  **** Build date : May  6 2025 at 09:15:36
+
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+INFO: hw_server application started
+
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+
+
+
+############################################################
+## RUN 1/12  label=D  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- D
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x1A30
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.09s)
+    staged record 199 / 853  (34.234s)
+    staged record 299 / 853  (51.617s)
+    staged record 399 / 853  (68.936s)
+    staged record 499 / 853  (86.246s)
+    staged record 599 / 853  (103.367s)
+    staged record 699 / 853  (120.439s)
+    staged record 799 / 853  (137.752s)
+  stage complete in 146.962s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 9 edges (1.383s)
+  k=1 global mask = 0x000000000061ffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/D_C0FFEE12.csv
+
+============================================================
+AUDIT  --  D  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=D seed=0xC0FFEE12 passmask=0x000000000061ffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=5 fn=0 precision=0.7368 recall=1.0000 f1=0.8485 wall_s=148.4
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000061ffff
+  TP=14  FP=5  FN=0
+  precision = 0.7368
+  recall    = 1.0000
+  F1 in-cap = 0.8485
+  total wall = 148.4s
+============================================================
+
+############################################################
+## RUN 2/12  label=D  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- D
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x1A30
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.304s)
+    staged record 199 / 853  (34.612s)
+    staged record 299 / 853  (51.973s)
+    staged record 399 / 853  (69.289s)
+    staged record 499 / 853  (86.572s)
+    staged record 599 / 853  (103.658s)
+    staged record 699 / 853  (120.897s)
+    staged record 799 / 853  (138.262s)
+  stage complete in 147.402s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 7 edges (1.365s)
+  k=1 global mask = 0x000000000469ffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/D_DEADBEEF.csv
+
+============================================================
+AUDIT  --  D  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=D seed=0xDEADBEEF passmask=0x000000000469ffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=7 fn=0 precision=0.6667 recall=1.0000 f1=0.8000 wall_s=148.8
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000469ffff
+  TP=14  FP=7  FN=0
+  precision = 0.6667
+  recall    = 1.0000
+  F1 in-cap = 0.8000
+  total wall = 148.8s
+============================================================
+
+############################################################
+## RUN 3/12  label=E1  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- E1
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (1, 3)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.271s)
+    staged record 199 / 853  (34.397s)
+    staged record 299 / 853  (51.686s)
+    staged record 399 / 853  (69.038s)
+    staged record 499 / 853  (86.378s)
+    staged record 599 / 853  (103.685s)
+    staged record 699 / 853  (120.738s)
+    staged record 799 / 853  (137.97s)
+  stage complete in 147.169s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (1, 3)...
+  dropped 7 edges (1.413s)
+  k=1 global mask = 0x0000000009e7eebf
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E1_C0FFEE12.csv
+
+============================================================
+AUDIT  --  E1  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=E1 seed=0xC0FFEE12 passmask=0x0000000009e7eebf in_cap_gt_mask=0x000000000061cabf tp=14 fp=7 fn=0 precision=0.6667 recall=1.0000 f1=0.8000 wall_s=148.7
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x0000000009e7eebf
+  TP=14  FP=7  FN=0
+  precision = 0.6667
+  recall    = 1.0000
+  F1 in-cap = 0.8000
+  total wall = 148.7s
+============================================================
+
+############################################################
+## RUN 4/12  label=E1  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- E1
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (1, 3)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.095s)
+    staged record 199 / 853  (34.307s)
+    staged record 299 / 853  (51.573s)
+    staged record 399 / 853  (68.792s)
+    staged record 499 / 853  (86.184s)
+    staged record 599 / 853  (103.502s)
+    staged record 699 / 853  (120.835s)
+    staged record 799 / 853  (138.005s)
+  stage complete in 147.182s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (1, 3)...
+  dropped 8 edges (1.392s)
+  k=1 global mask = 0x0000000009e7eabf
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E1_DEADBEEF.csv
+
+============================================================
+AUDIT  --  E1  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=E1 seed=0xDEADBEEF passmask=0x0000000009e7eabf in_cap_gt_mask=0x000000000061cabf tp=14 fp=6 fn=0 precision=0.7000 recall=1.0000 f1=0.8235 wall_s=148.6
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x0000000009e7eabf
+  TP=14  FP=6  FN=0
+  precision = 0.7000
+  recall    = 1.0000
+  F1 in-cap = 0.8235
+  total wall = 148.6s
+============================================================
+
+############################################################
+## RUN 5/12  label=E2  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- E2
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (3, 4)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.348s)
+    staged record 199 / 853  (34.651s)
+    staged record 299 / 853  (51.988s)
+    staged record 399 / 853  (69.165s)
+    staged record 499 / 853  (86.507s)
+    staged record 599 / 853  (103.863s)
+    staged record 699 / 853  (121.17s)
+    staged record 799 / 853  (138.604s)
+  stage complete in 147.773s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (3, 4)...
+  dropped 0 edges (1.398s)
+  k=1 global mask = 0x000000000fffffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E2_C0FFEE12.csv
+
+============================================================
+AUDIT  --  E2  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=E2 seed=0xC0FFEE12 passmask=0x000000000fffffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=14 fn=0 precision=0.5000 recall=1.0000 f1=0.6667 wall_s=149.2
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000fffffff
+  TP=14  FP=14  FN=0
+  precision = 0.5000
+  recall    = 1.0000
+  F1 in-cap = 0.6667
+  total wall = 149.2s
+============================================================
+
+############################################################
+## RUN 6/12  label=E2  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- E2
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (3, 4)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.206s)
+    staged record 199 / 853  (34.571s)
+    staged record 299 / 853  (51.85s)
+    staged record 399 / 853  (69.22s)
+    staged record 499 / 853  (86.615s)
+    staged record 599 / 853  (104.021s)
+    staged record 699 / 853  (121.396s)
+    staged record 799 / 853  (138.738s)
+  stage complete in 147.984s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (3, 4)...
+  dropped 0 edges (1.402s)
+  k=1 global mask = 0x000000000fffffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E2_DEADBEEF.csv
+
+============================================================
+AUDIT  --  E2  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=E2 seed=0xDEADBEEF passmask=0x000000000fffffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=14 fn=0 precision=0.5000 recall=1.0000 f1=0.6667 wall_s=149.5
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000fffffff
+  TP=14  FP=14  FN=0
+  precision = 0.5000
+  recall    = 1.0000
+  F1 in-cap = 0.6667
+  total wall = 149.5s
+============================================================
+
+############################################################
+## RUN 7/12  label=E3  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- E3
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (4, 5)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.338s)
+    staged record 199 / 853  (34.721s)
+    staged record 299 / 853  (52.101s)
+    staged record 399 / 853  (69.463s)
+    staged record 499 / 853  (86.84s)
+    staged record 599 / 853  (103.907s)
+    staged record 699 / 853  (121.072s)
+    staged record 799 / 853  (138.452s)
+  stage complete in 147.652s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.016s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (4, 5)...
+  dropped 0 edges (1.373s)
+  k=1 global mask = 0x000000000fffffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E3_C0FFEE12.csv
+
+============================================================
+AUDIT  --  E3  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=E3 seed=0xC0FFEE12 passmask=0x000000000fffffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=14 fn=0 precision=0.5000 recall=1.0000 f1=0.6667 wall_s=149.1
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000fffffff
+  TP=14  FP=14  FN=0
+  precision = 0.5000
+  recall    = 1.0000
+  F1 in-cap = 0.6667
+  total wall = 149.1s
+============================================================
+
+############################################################
+## RUN 8/12  label=E3  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- E3
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (4, 5)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.409s)
+    staged record 199 / 853  (34.726s)
+    staged record 299 / 853  (51.932s)
+    staged record 399 / 853  (69.279s)
+    staged record 499 / 853  (86.678s)
+    staged record 599 / 853  (103.989s)
+    staged record 699 / 853  (121.109s)
+    staged record 799 / 853  (138.42s)
+  stage complete in 147.47s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.015s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (4, 5)...
+  dropped 0 edges (1.383s)
+  k=1 global mask = 0x000000000fffffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/E3_DEADBEEF.csv
+
+============================================================
+AUDIT  --  E3  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=E3 seed=0xDEADBEEF passmask=0x000000000fffffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=14 fn=0 precision=0.5000 recall=1.0000 f1=0.6667 wall_s=148.9
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000fffffff
+  TP=14  FP=14  FN=0
+  precision = 0.5000
+  recall    = 1.0000
+  F1 in-cap = 0.6667
+  total wall = 148.9s
+============================================================
+
+############################################################
+## RUN 9/12  label=A_A  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- A_A
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.216s)
+    staged record 199 / 853  (34.329s)
+    staged record 299 / 853  (51.646s)
+    staged record 399 / 853  (69.004s)
+    staged record 499 / 853  (86.331s)
+    staged record 599 / 853  (103.705s)
+    staged record 699 / 853  (121.063s)
+    staged record 799 / 853  (138.336s)
+  stage complete in 147.539s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.014s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 7 edges (1.408s)
+  k=1 global mask = 0x000000000265ffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/A_A_C0FFEE12.csv
+
+============================================================
+AUDIT  --  A_A  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=A_A seed=0xC0FFEE12 passmask=0x000000000265ffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=7 fn=0 precision=0.6667 recall=1.0000 f1=0.8000 wall_s=149.0
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000265ffff
+  TP=14  FP=7  FN=0
+  precision = 0.6667
+  recall    = 1.0000
+  F1 in-cap = 0.8000
+  total wall = 149.0s
+============================================================
+
+############################################################
+## RUN 10/12  label=A_A  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- A_A
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    0  (covers original pairs 0..31)
+  Pair slots:     32  (physical preds 0..31)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     15 (strata at preds 0x40..123)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (17.348s)
+    staged record 199 / 853  (34.657s)
+    staged record 299 / 853  (52.092s)
+    staged record 399 / 853  (69.216s)
+    staged record 499 / 853  (86.41s)
+    staged record 599 / 853  (103.764s)
+    staged record 699 / 853  (121.029s)
+    staged record 799 / 853  (138.181s)
+  stage complete in 147.349s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x0fffffff  (0.016s)
+  k=0 global-pair mask = 0x000000000fffffff
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 6 edges (1.42s)
+  k=1 global mask = 0x000000000669ffff
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/A_A_DEADBEEF.csv
+
+============================================================
+AUDIT  --  A_A  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=A_A seed=0xDEADBEEF passmask=0x000000000669ffff in_cap_gt_mask=0x000000000061cabf tp=14 fp=8 fn=0 precision=0.6364 recall=1.0000 f1=0.7778 wall_s=148.8
+  In-cap GT mask:    0x000000000061cabf
+  Recovered mask:    0x000000000669ffff
+  TP=14  FP=8  FN=0
+  precision = 0.6364
+  recall    = 1.0000
+  F1 in-cap = 0.7778
+  total wall = 148.8s
+============================================================
+
+############################################################
+## RUN 11/12  label=A_B  seed=0xC0FFEE12
+############################################################
+  RNG seed = 0xC0FFEE12
+
+============================================================
+SACHS BATTERY RUN -- A_B
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    32  (covers original pairs 32..54)
+  Pair slots:     23  (physical preds 0..22)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     19 (strata at preds 23..98)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (15.495s)
+    staged record 199 / 853  (30.807s)
+    staged record 299 / 853  (46.288s)
+    staged record 399 / 853  (61.766s)
+    staged record 499 / 853  (77.257s)
+    staged record 599 / 853  (92.776s)
+    staged record 699 / 853  (108.291s)
+    staged record 799 / 853  (123.838s)
+  stage complete in 132.065s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x00601c30  (0.014s)
+  k=0 global-pair mask = 0x00601c3000000000
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 1 edges (0.471s)
+  k=1 global mask = 0x0060183000000000
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/A_B_C0FFEE12.csv
+
+============================================================
+AUDIT  --  A_B  seed 0xC0FFEE12
+============================================================
+  RESULT_LINE label=A_B seed=0xC0FFEE12 passmask=0x0060183000000000 in_cap_gt_mask=0x0060100000000000 tp=3 fp=3 fn=0 precision=0.5000 recall=1.0000 f1=0.6667 wall_s=132.6
+  In-cap GT mask:    0x0060100000000000
+  Recovered mask:    0x0060183000000000
+  TP=3  FP=3  FN=0
+  precision = 0.5000
+  recall    = 1.0000
+  F1 in-cap = 0.6667
+  total wall = 132.6s
+============================================================
+
+############################################################
+## RUN 12/12  label=A_B  seed=0xDEADBEEF
+############################################################
+  RNG seed = 0xDEADBEEF
+
+============================================================
+SACHS BATTERY RUN -- A_B
+============================================================
+  Records:        853  Vars: 11
+  Pair offset:    32  (covers original pairs 32..54)
+  Pair slots:     23  (physical preds 0..22)
+  Conditioner:    vars (0, 1)
+  Cond pairs:     19 (strata at preds 23..98)
+  CI threshold:   0x14CD
+
+[step 1] AXI sanity probe
+  OK: status pre=0x00000000 post=0x00000000
+
+[step 2] staging 853 records...
+    staged record 99 / 853  (15.267s)
+    staged record 199 / 853  (30.689s)
+    staged record 299 / 853  (46.189s)
+    staged record 399 / 853  (61.681s)
+    staged record 499 / 853  (77.21s)
+    staged record 599 / 853  (92.664s)
+    staged record 699 / 853  (108.177s)
+    staged record 799 / 853  (123.485s)
+  stage complete in 131.64s
+
+[step 3] PC k=0 skeleton...
+  k=0 local-slot mask = 0x00601000  (0.008s)
+  k=0 global-pair mask = 0x0060100000000000
+
+[step 4] conditional CI pass: condition on vars (0, 1)...
+  dropped 0 edges (0.277s)
+  k=1 global mask = 0x0060100000000000
+  CSV: D:/nxpu-ai/artifacts/silicon-v1.2.1-battery/A_B_DEADBEEF.csv
+
+============================================================
+AUDIT  --  A_B  seed 0xDEADBEEF
+============================================================
+  RESULT_LINE label=A_B seed=0xDEADBEEF passmask=0x0060100000000000 in_cap_gt_mask=0x0060100000000000 tp=3 fp=0 fn=0 precision=1.0000 recall=1.0000 f1=1.0000 wall_s=132.0
+  In-cap GT mask:    0x0060100000000000
+  Recovered mask:    0x0060100000000000
+  TP=3  FP=0  FN=0
+  precision = 1.0000
+  recall    = 1.0000
+  F1 in-cap = 1.0000
+  total wall = 132.0s
+============================================================
+
+############################################################
+## BATTERY COMPLETE -- 12 runs
+############################################################

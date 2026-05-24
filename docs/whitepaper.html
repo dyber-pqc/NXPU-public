@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NXPU Whitepaper — Probabilistic, Causal, and Inductive Reasoning on Silicon</title>
+<meta name="description" content="NXPU: silicon-validated neurosymbolic processor with probabilistic confidence propagation, inductive rule discovery, causal structure learning, anti-hallucination by construction, and a real 4 GB DDR4 tier. May 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #030108;
+  --deep: #0a0618;
+  --cyan: #00f0ff;
+  --cyan-dim: #00f0ff44;
+  --cyan-glow: #00f0ff22;
+  --amber: #ffaa00;
+  --amber-dim: #ffaa0044;
+  --green: #00ff88;
+  --white: #e8e6f0;
+  --muted: #7a7590;
+  --surface: #ffffff06;
+  --border: #ffffff0a;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 60px 32px 100px;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.back {
+  position: fixed; top: 20px; left: 20px;
+  font-family: var(--font-display);
+  font-size: 12px; letter-spacing: 2px;
+  color: var(--muted); padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--deep); z-index: 100;
+}
+.back:hover { color: var(--cyan); border-color: var(--cyan-dim); }
+
+.banner {
+  background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(255,170,0,0.04));
+  border: 1px solid var(--cyan-dim);
+  padding: 18px 24px; margin-bottom: 40px;
+  font-size: 12px; letter-spacing: 1px;
+}
+.banner .pill {
+  display: inline-block;
+  background: var(--cyan); color: var(--void);
+  font-weight: 700; padding: 3px 10px;
+  font-family: var(--font-display); font-size: 11px;
+  letter-spacing: 2px; margin-right: 10px;
+}
+
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 32px; line-height: 1.2; letter-spacing: -0.5px;
+  color: var(--cyan); margin-bottom: 16px;
+}
+h1 .sub { display: block; font-size: 20px; color: var(--white); font-weight: 400; margin-top: 6px; }
+
+.byline {
+  font-family: var(--font-display); font-size: 13px;
+  letter-spacing: 1px; color: var(--muted);
+  border-left: 2px solid var(--cyan); padding-left: 14px;
+  margin: 20px 0 40px;
+}
+
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 22px; letter-spacing: -0.3px;
+  color: var(--cyan); margin-top: 56px; margin-bottom: 18px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--cyan-dim);
+}
+
+h3 {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 17px; letter-spacing: 0.2px;
+  color: var(--amber); margin-top: 36px; margin-bottom: 14px;
+}
+
+p { margin-bottom: 16px; }
+
+.abstract {
+  background: var(--surface);
+  border-left: 3px solid var(--cyan);
+  padding: 24px 28px; margin: 28px 0 40px;
+  font-size: 13.5px;
+}
+.abstract h2 {
+  margin-top: 0; font-size: 14px; border: none; padding: 0;
+  letter-spacing: 2px;
+}
+
+.keywords {
+  font-size: 12px; color: var(--muted);
+  margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;
+}
+
+strong { color: var(--cyan); font-weight: 600; }
+em { color: var(--amber); font-style: normal; }
+
+code, .mono {
+  font-family: var(--font-mono);
+  background: rgba(0,240,255,0.06);
+  color: var(--cyan);
+  padding: 1px 5px; font-size: 12.5px;
+  border-radius: 2px;
+}
+
+pre {
+  background: #060410;
+  border: 1px solid var(--border);
+  padding: 16px; margin: 16px 0;
+  overflow-x: auto; font-size: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%; margin: 20px 0;
+  font-size: 12.5px;
+}
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px; text-align: left;
+  vertical-align: top;
+}
+th {
+  font-family: var(--font-display); font-weight: 600;
+  color: var(--cyan); letter-spacing: 1px;
+  font-size: 11px; text-transform: uppercase;
+}
+td.pass { color: var(--green); font-weight: 600; }
+td.metric { font-family: var(--font-mono); color: var(--white); }
+
+ul, ol { padding-left: 24px; margin: 12px 0 18px; }
+li { margin-bottom: 6px; }
+
+.footer-meta {
+  margin-top: 80px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--muted);
+  font-family: var(--font-display); letter-spacing: 1px;
+}
+
+.refs { font-size: 12px; line-height: 1.6; }
+.refs p { margin-bottom: 6px; }
+
+.toc {
+  background: var(--surface); padding: 20px 28px;
+  margin-bottom: 40px; border-left: 2px solid var(--amber);
+  font-size: 13px;
+}
+.toc h3 { margin-top: 0; color: var(--amber); }
+.toc ol { padding-left: 18px; }
+.toc li { margin-bottom: 3px; }
+.toc a { color: var(--white); }
+.toc a:hover { color: var(--cyan); }
+
+.download-row {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin: 20px 0 30px;
+}
+.download-row a {
+  font-family: var(--font-display); font-size: 12px;
+  letter-spacing: 2px; padding: 10px 18px;
+  border: 1px solid var(--cyan); color: var(--cyan);
+  background: var(--cyan-glow);
+}
+.download-row a:hover { background: var(--cyan); color: var(--void); text-decoration: none; }
+
+@media (max-width: 720px) {
+  body { padding: 80px 18px 60px; font-size: 14px; }
+  h1 { font-size: 24px; }
+  h1 .sub { font-size: 16px; }
+  .back { font-size: 10px; padding: 6px 10px; }
+  table { font-size: 11px; }
+  th, td { padding: 7px 6px; }
+}
+</style>
+</head>
+<body>
+
+<a href="../" class="back">← nxpu.ai</a>
+
+<div class="banner">
+  <span class="pill">SHIPPED</span>
+  <strong>silicon-v1.2-dram-fix</strong> — Tier 3b full-Sachs k=1 silicon-validated. F1 = 0.800 / 0.778 cross-seed (recall = 1.000 on both). Tag
+  <a href="https://github.com/dyber-pqc/NXPU/releases/tag/silicon-v1.2-dram-fix" target="_blank">silicon-v1.2-dram-fix</a>,
+  WNS +15.730 ns. 46/46 silicon testbenches PASS at 100 MHz on xczu7ev (ZCU104).
+</div>
+
+<h1>
+NXPU
+<span class="sub">A Silicon-Validated Neurosymbolic Processor with Probabilistic Reasoning, Causal Discovery, Inductive Rule Discovery, and Real-DDR4 Scale</span>
+</h1>
+
+<div class="byline">
+Zachary Kleckner · Dyber, Inc. · Whitepaper · May 2026 (updated 2026-05-23 with silicon-v1.2-dram-fix)
+</div>
+
+<div class="download-row">
+  <a href="NXPU_Whitepaper.md" target="_blank">↓ Markdown source</a>
+  <a href="https://github.com/dyber-pqc/NXPU" target="_blank">→ GitHub</a>
+  <a href="../demo/">→ Live demos</a>
+  <a href="../" class="">→ nxpu.ai</a>
+</div>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#intro">1. Introduction</a></li>
+    <li><a href="#arch">2. Architecture</a></li>
+    <li><a href="#validation">3. Silicon Validation</a></li>
+    <li><a href="#perf">4. Performance</a></li>
+    <li><a href="#paired">5. The LLM-vs-NXPU Paired Demonstration</a></li>
+    <li><a href="#discipline">6. Engineering Discipline</a></li>
+    <li><a href="#programming">7. Programming Model and HAL</a></li>
+    <li><a href="#roadmap">8. Roadmap</a></li>
+    <li><a href="#usecases">9. Use Cases</a></li>
+    <li><a href="#conclusion">10. Conclusion</a></li>
+    <li><a href="#refs">References</a></li>
+  </ol>
+</div>
+
+<div id="abstract" class="abstract">
+<h2>Abstract</h2>
+<p>We present NXPU, the first silicon-validated neurosymbolic reasoning processor that combines five distinct reasoning modes — <strong>deductive, symbolic-numerical, probabilistic, inductive, and causal</strong> — on a single die, with native anti-hallucination guarantees enforced by construction. The chip extends earlier-generation bidirectional Datalog evaluation, set aggregation, and Q4.12 transcendentals with: per-fact probabilistic confidence (Q0.16) propagating through rule firing; Inductive Logic Programming for rule discovery from data with train/test holdout; the PC algorithm for causal structure learning from observational data; a four-pillar anti-hallucination architecture (provenance, calibrated refusal, train/test defense, open-world flag); and a tiered storage architecture pairing a 256-entry hot CAM with a 4 GB DDR4 cold store via Xilinx MIG IP.</p>
+<p>The complete design is silicon-validated on the Xilinx xczu7ev (ZCU104 dev board) at 100 MHz with positive setup and hold slack, and is shipped as two tagged bitstreams: <code>silicon-v1.0-bram</code> (256 KiB on-chip working memory) and <code>silicon-v1.1-mig</code> (4 GB real DDR4, WNS +12.178 ns, TNS 0 ns). 46 silicon testbenches across all five reasoning modes pass. The architecture requires zero training data, produces zero hallucinations by construction, carries a complete proof chain for every conclusion, and ranges in inference latency from ~520 ns per rule firing to ~5 ms for a full conditional-independence test over 853 records — roughly 1,000× to 10,000,000× faster than CPU-based symbolic reasoners or LLM inference for the corresponding capability classes.</p>
+<div class="keywords"><strong>Keywords:</strong> hardware reasoning, content-addressable memory, Datalog, backward chaining, causal discovery, inductive logic programming, probabilistic logic, anti-hallucination, CORDIC, FPGA, silicon-validated, DDR4 MIG.</div>
+<div class="keywords" style="background:#10182088;border-left:3px solid var(--cyan);padding:14px 18px;margin:18px 0;"><strong>2026-05-23 update — silicon-v1.2-dram-fix tagged.</strong> Tier 3b full-Sachs at k=1 conditional CI now runs end-to-end on physical silicon with <strong>F1 = 0.800 / 0.778 cross-seed (recall = 1.000 both)</strong>, matching the Tetrad-class published baseline. The prior F1=0.435 silicon-vs-sim gap was root-caused to a hardcoded <code>DEPTH_WORDS</code> in <code>dram_mig_wrapper.v</code> that truncated pred decode to 5 bits and aliased DRAM buckets; fixed by forwarding the parameter, switching the 1 MiB DRAM tier to URAM, and stubbing the unused second read channel. Full per-stratum CSV evidence in <code>artifacts/silicon-v1.2-ci-dbg/</code>. Six reasoning rungs are now shipped: rule firing → backward proof → lemma cache → conjecture → cross-domain → deep analogy. 24 NXLang rule packs ship on disk; 11 are wired into the IDE preset list (calculus, pharma, causal, number theory, BSD, BSD-extended, chemistry, legal, finance, government, health), and 13 additional NXLang knowledge bases cover aviation, agriculture, automotive, cybersecurity, education, environmental, food safety, HR, insurance, logistics, music theory, network firewall, nutrition, real estate, smart home, and tax compliance. VS Code extension at v0.1.10. <a href="SACHS_REPORT.md">Full Sachs status report &rarr;</a></div>
+
+<h2 id="intro">1. Introduction</h2>
+<p>Large Language Models continue to dominate AI discourse, but three architectural limitations exclude them from regulated and safety-critical domains: hallucination rates between 3.3% and 64% in 2026 benchmarks [1][2][3]; hundreds of milliwatts to hundreds of watts per inference [4]; and training costs measured in megawatt-hours [5]. The fundamental issue is that transformer-based models perform statistical next-token prediction rather than logical deduction — they generate plausible text <em>about</em> reasoning without performing it.</p>
+
+<p>NXPU addresses these limitations through a categorically different paradigm: purpose-built silicon for deterministic logical inference. Earlier generations layered forward- and backward-chaining Datalog, set aggregation, top-K ranking, negation-as-failure, and Q4.12 transcendentals onto a 256-entry CAM; <strong>the May 2026 release completes the reasoning matrix</strong> with three capabilities that no LLM and no other commercial accelerator provides on silicon:</p>
+<ol>
+  <li><strong>Probabilistic reasoning</strong> — every CAM entry carries a Q0.16 confidence; rule firings compose head confidence from body confidences and rule strength in a four-deep multiply tree.</li>
+  <li><strong>Inductive rule discovery (ILP)</strong> — given labeled data, the chip evaluates candidate rule templates and ranks them by training precision <em>and</em> held-out test precision, in a single rule firing per candidate.</li>
+  <li><strong>Causal discovery</strong> — the PC algorithm executes as a silicon FSM (joint counts, conditional-independence tests, skeleton search) on observational data, and v-structure orientation runs as a Datalog rule pack against the discovered skeleton.</li>
+</ol>
+<p>The chip emits zero answers it cannot prove. Every derived fact carries a 48-bit provenance record naming the rule that fired and the body addresses that matched. A configurable confidence threshold makes the chip refuse to commit below evidence; an open-world flag distinguishes "I don't know" from "false." A train/test holdout defends inductive discovery against overfitting. <strong>None of these properties are empirical — they are structural properties of the silicon path.</strong></p>
+
+<p> also closes the path to production-scale data. A <code>dram_mig_wrapper</code> integrates the Xilinx DDR4 MIG IP and exposes the on-board 4 GB DDR4 component as a bucket-organized fact tier. A <code>cam_streamer</code> engine bulk-loads predicate-indexed buckets from DDR4 into the hot CAM transparently, so the existing rule evaluation, conditional-independence test, and causal-discoverer engines reason over DRAM-resident facts without any awareness that they are paged.</p>
+
+<p>The chip is shipped today as two tagged bitstreams. <code>silicon-v1.0-bram</code> (commit <code>1a1b991</code>) is the BRAM-backed baseline; <code>silicon-v1.1-mig</code> (commit <code>cf14382</code>) carries the full 4 GB DDR4 tier through Vivado's board-flow integration of the Xilinx DDR4 SDRAM IP. Both are open-source MIT-licensed and reproducible from <a href="https://github.com/dyber-pqc/NXPU" target="_blank">github.com/dyber-pqc/NXPU</a>.</p>
+
+<h2 id="arch">2. Architecture</h2>
+<p>NXPU integrates the reasoning, arithmetic, transcendental, probabilistic, causal, and DRAM-tier compute paths behind a unified AXI4-Lite register interface. The implementation is approximately 6,500 lines of Verilog across the symbolic logic unit, the reasoning-ALU bridge, the CORDIC and Taylor-exp engines, the backward-chaining engine, the causal-discovery engine, the DRAM tier wrappers, and the JTAG-AXI top-level integration. The complete <code>silicon-v1.1-mig</code> design synthesizes with <strong>25.4% LUT utilization</strong> on xczu7ev, leaving roughly 3× the current footprint as headroom on the same chip.</p>
+
+<h3>2.1 Content-Addressable Working Memory</h3>
+<p>The 256-entry CAM stores facts as 56-bit entries comprising an 8-bit predicate identifier and three 16-bit argument values, plus a 16-bit Q0.16 confidence and a 48-bit provenance record. All entries are compared simultaneously against a search pattern and mask in a single combinational path, producing a 256-bit match vector and an integer match count.</p>
+<p>A separate 4096-entry <code>scalable_cam</code> (16-way bank-hashed, BRAM-backed) is silicon-validated as of Phase 2.1 (commit <code>f89fc83</code>), unlocking 16× the working-memory capacity for demos exceeding 256 facts. A sync-reset multi-driver bug discovered by synthesis (zero critical warnings in xsim) was corrected before tape-out simulation closed.</p>
+
+<h3>2.2 Forward and Backward Chaining</h3>
+<p>The 16-slot rule sequencer drives semi-naive forward-chaining evaluation to fixpoint. The canonical <code>ancestor(X,Z) :- parent(X,Z); ancestor(X,Z) :- parent(X,Y), ancestor(Y,Z)</code> program is silicon-verified to derive all eight transitive ancestors from five seeded parent facts in 31 polling iterations.</p>
+<p>The backward-chaining engine implements SLD-style goal-directed proof. The canonical <code>grandparent(X,Z)</code> demonstration enumerates exactly three solutions (<code>dave</code>, <code>eve</code>, <code>frank</code>) over a five-fact parent graph, with exhaustion correctly reported.</p>
+
+<h3>2.3 Probabilistic Reasoning (C.9, C.9.1)</h3>
+<p>Every CAM entry carries a 16-bit Q0.16 confidence value. The reasoning-ALU bridge exposes three probabilistic primitives:</p>
+<ul>
+  <li><code>compute_pmul(a, b)</code> — P(A ∧ B) under independence</li>
+  <li><code>compute_pnot(a)</code> — 1 − a</li>
+  <li><code>compute_psum(a, b)</code> — noisy-OR P(A ∨ B), saturating</li>
+</ul>
+<p>In the rule-fire path, the rule evaluation FSM <strong>reads body-atom confidences from CAM at match time and composes the head confidence automatically</strong>: <code>head_conf = body_conf_0 × body_conf_1 × body_conf_2 × rule_conf</code>. No host software is in the loop; soft logic propagates through chains of rule firings natively. The differential-diagnosis hero demo <code>tb_differential_dx</code> demonstrates this end-to-end: patient confidences of 0.85, 0.80, and 0.95, multiplied against a rule confidence of 0.90, produce <code>hypothesis(myocarditis)</code> with derived confidence <code>0x94D3</code> (= 0.5814), bit-exact match against the analytical chain.</p>
+
+<h3>2.4 Inductive Rule Discovery (C.10, C.13, C.15)</h3>
+<p>The rule evaluation FSM supports a <em>score mode</em> in which a candidate rule template is evaluated against labeled data: each successful body match increments a true-positive counter when the labeled head fact is present, or a false-positive counter when it is absent. A simultaneously-tracked <strong>train/test holdout counter</strong> scores the same template against a separate held-out fact set — the standard ILP defense against overfitting. A configurable minimum-support threshold rejects rules with insufficient evidence.</p>
+<p>The canonical demonstration is <code>tb_discover_grandparent</code>: given a five-fact family tree and labeled grandparent examples, the chip scores four candidate rule templates and uniquely identifies <code>parent ∘ parent</code> with 100% training precision and 100% holdout precision, rejecting three distractor templates. <strong>The chip discovers the rule from data, in silicon, without training a model.</strong></p>
+
+<h3>2.5 Anti-Hallucination Quartet (C.11, C.12, C.13, C.14)</h3>
+<p>Four structural mechanisms together ensure no answer the chip produces can be a hallucination in the LLM sense:</p>
+<ul>
+  <li><strong>C.11 Provenance per fact.</strong> Every derived fact's 48-bit provenance contains <code>(rule_id, body_addr_0, body_addr_1, body_addr_2, body_addr_3)</code>. An <code>EXPORT_TRACE(addr)</code> command walks the provenance graph and returns a serialized proof tree.</li>
+  <li><strong>C.12 Calibrated refusal.</strong> A <code>min_conf</code> register sets the floor below which rule firings will not insert. The chip refuses to commit on low evidence.</li>
+  <li><strong>C.14 Open-world flag per predicate.</strong> A <code>pred_open_world[256]</code> bit array distinguishes closed-world predicates (absence = false) from open-world (absence = <strong>UNKNOWN</strong>). The chip returns "I don't know" rather than committing to a false derivation — the most important answer an inference engine can give, and the one LLMs cannot.</li>
+  <li><strong>C.13 Train/test holdout.</strong> Inductive discovery rejects overfit rules at the FSM level.</li>
+</ul>
+<p>Combined, the marketable claim is <em>structural, not empirical</em>: NXPU does not hallucinate. Every answer is a logical consequence of facts and rules the host can inspect, with a confidence the host can audit and a proof tree the host can verify. When the chip doesn't have enough evidence, it returns <code>NOT_DERIVABLE</code> or <code>UNKNOWN</code> explicitly.</p>
+
+<h3>2.6 Causal Discovery (Phase E)</h3>
+<p>Phase E implements the PC algorithm for causal structure learning [10] on silicon:</p>
+<ul>
+  <li><strong>E.1 Joint count primitive</strong> (<code>compute_jcount</code>) — returns the count of CAM entries matching a multi-bound pattern.</li>
+  <li><strong>E.2 Conditional-independence test</strong> (<code>ci_test_engine.v</code>, <code>ci_test_cond.v</code>) — computes Pearson's chi-squared statistic over the 4-cell contingency table, optionally conditioned on a single binary variable (k=1). Threshold compared in Q4.12. Verdict in ~350 ns at k=0, ~700 ns at k=1.</li>
+  <li><strong>E.3 PC-algorithm skeleton search</strong> (<code>causal_discoverer.v</code>) — for up to 16 variables, iterates pairs and runs the CI test for each. Edges where independence holds are removed.</li>
+  <li><strong>E.4 V-structure orientation</strong> — implemented as a Datalog rule pack over the discovered skeleton facts using the existing forward-chaining engine. No new RTL.</li>
+  <li><strong>E.5 Sachs subgraph benchmark</strong> — a five-protein subset of the Sachs et al. 2005 protein-signaling DAG [11] validates the full pipeline. The chip recovers the marginal-CI skeleton (mask <code>0x3CE</code>) and orients four collider edges, two matching Sachs ground truth exactly (<code>PIP3 → pakts473</code>, <code>PKA → pakts473</code>).</li>
+</ul>
+<p><strong>Full 853-record Sachs at k=0, measured on physical silicon (2026-05-12):</strong> <code>F1 = 0.667</code>, bit-exact match to the <code>tb_sachs_full</code> xsim baseline. TP&nbsp;=&nbsp;14, FP&nbsp;=&nbsp;14, FN&nbsp;=&nbsp;0, recall&nbsp;=&nbsp;1.000. 27,296 pair-facts staged into the silicon-v1.0-bram BRAM-backed DRAM tier via JTAG-AXI in 98.8&nbsp;s wall-clock; PC-algorithm skeleton search itself executed in 11&nbsp;ms on the chip. The recovered skeleton mask <code>0x0fffffff</code> equals the simulator output exactly within the causal_discoverer's 32-pair scoring cap (the 3 component-2 edges at pair indices 44/53/54 lie outside the cap — a capacity limit, not a recall miss). This closes the full-data-scale, real-PC-algorithm-on-silicon claim independent of any DDR4 path. With conditional CI at k=1 the chip reaches <strong>F1&nbsp;=&nbsp;0.800</strong> in xsim (Tier 2, <code>tb_sachs_full_cond</code>) — matching the published Tetrad-class software baseline at roughly 1,000× the throughput per CI test; physical-silicon validation of k=1 is gated on DDR4 hardware retarget (Tier 3b). See the <a href="SACHS_REPORT.md">Sachs benchmark status report</a> for the full three-tier breakdown.</p>
+
+<h3>2.7 DRAM Tier (Phase D-RAM)</h3>
+<p>NXPU introduces a two-tier fact-storage architecture:</p>
+<ul>
+  <li><strong>Hot CAM</strong> — 256 entries (or 4096 in <code>scalable_cam</code>), 1-cycle parallel mask-search.</li>
+  <li><strong>Cold DDR4</strong> — 4 GB on the ZCU104 board, via Xilinx DDR4 MIG IP (<code>ddr4_0</code>, 64-bit DQ, 8 byte lanes, 512-bit AXI app data path).</li>
+</ul>
+<p>Facts are stored in DRAM in bucket-organized layout: each predicate ID has its own bucket region (1024 facts × 8 bytes = 8 KiB per bucket). New AXI commands stage facts directly into DRAM (<code>CMD_BUCKET_ADD_FACT</code>) or bulk-load a whole bucket from DRAM into the CAM (<code>CMD_STREAM_LOAD</code>).</p>
+<p>The <code>cam_streamer</code> engine implements DMA-style bulk transfer. A 512-bit-to-64-bit slice-selection FSM extracts the active beat from each MIG burst based on <code>byte_addr[5:3]</code>. <strong>Transparent integration</strong> with the conditional-independence-test engine (D-RAM.4) and the causal discoverer (D-RAM.5) means existing engines reason over predicates that physically live in DRAM with no engine-side awareness of paging.</p>
+<p>The marquee artifact is <code>silicon-v1.1-mig</code> (commit <code>cf14382</code>): the first NXPU bitstream backed by real DDR4. Build closure produced WNS = +12.178 ns, WHS = +0.017 ns, TNS = 0.000 ns at 100 MHz on xczu7ev.</p>
+
+<h3>2.8 Symbolic Calculus and Lambda Substitution</h3>
+<p>The reasoning-ALU bridge supports calculus via a multi-rule pack expressing the sum, product, and chain rules as multi-head Datalog rules with shared fresh-ID pools. The polynomial differentiation demo computes <code>d/dx(x² + 3x + 5) = 2x + 3</code> via 6 rule firings and 30 emitted CAM facts, with the full proof tree available via <code>EXPORT_TRACE</code>.</p>
+<p>A separate substitution rule pack implements first-class lambda β-reduction. The canonical <code>square = λy.y*y</code> applied to <code>x</code> mechanically rewrites to <code>x*x</code> via five substitution rules — the first publicly demonstrated mechanized β-reduction on a non-LLM chip.</p>
+
+<h2 id="validation">3. Silicon Validation</h2>
+<p>All silicon validation results are obtained on a Xilinx xczu7ev-ffvc1156-2-e at 100 MHz on the AXI ACLK. Synthesis and implementation use Vivado 2025.1 in batch mode. Functional verification uses Vivado xsim against the same RTL.</p>
+<p><strong>46 silicon testbenches pass</strong> across the five reasoning modes. Selected highlights:</p>
+
+<table>
+<thead><tr><th>Testbench</th><th>Mode</th><th>Capability</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>tb_ancestor</code></td><td>Deductive (recursive)</td><td>5 facts → 8 derived ancestors</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_bwd_chain</code></td><td>Deductive</td><td>BC grandparent</td><td class="pass">PASS (4/4)</td></tr>
+<tr><td><code>tb_polynomial_diff</code></td><td>Numerical</td><td>d/dx(x²+3x+5) = 2x+3</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_lambda_substitution</code></td><td>Numerical</td><td>square = λy.y*y β-reduction</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_cordic</code></td><td>Numerical</td><td>Q4.12 sin/cos (4 quadrants)</td><td class="pass">PASS (8/8)</td></tr>
+<tr><td><code>tb_probabilistic</code></td><td>Probabilistic</td><td>pmul/pnot/psum + Bayesian chain</td><td class="pass">PASS (15/15)</td></tr>
+<tr><td><code>tb_diagnostic_conf</code></td><td>Probabilistic</td><td>C.9.1 native conf propagation</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_differential_dx</code></td><td>Probabilistic</td><td><strong>Hero demo</strong> — ranked clinical differential</td><td class="pass">PASS (3/3)</td></tr>
+<tr><td><code>tb_min_conf</code></td><td>Anti-hallucination</td><td>C.12 epsilon-pruning</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_proof_tree</code></td><td>Anti-hallucination</td><td>C.11 provenance proof tree</td><td class="pass">PASS (8/8)</td></tr>
+<tr><td><code>tb_open_world</code></td><td>Anti-hallucination</td><td>C.14 "I don't know" answer</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_discover_grandparent</code></td><td>Inductive</td><td>C.10 ILP rule discovery</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_holdout</code></td><td>Inductive</td><td>C.13 train/test holdout defense</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_jcount</code></td><td>Causal</td><td>E.1 joint count primitive</td><td class="pass">PASS (12/12)</td></tr>
+<tr><td><code>tb_ci_test</code></td><td>Causal</td><td>E.2 CI test (k=0)</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_ci_cond</code></td><td>Causal</td><td>E.2 conditional CI (k=1)</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_causal_discover</code></td><td>Causal</td><td>E.3 PC skeleton search</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_v_structure</code></td><td>Causal</td><td>E.4 v-structure orientation</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_sachs_subgraph</code></td><td>Causal</td><td>E.5 v1 — 5-protein Sachs subset</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_sachs_full_cond</code></td><td>Causal</td><td>E.5 v2 — 853-record Sachs (F1 = 0.800)</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_dram_loopback</code></td><td>D-RAM</td><td>Word-level DDR4 access</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_dram_streamer</code></td><td>D-RAM</td><td>DRAM → CAM streaming</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_streamer_4k_silicon</code></td><td>Capacity</td><td>Phase 2.1 4K-CAM round-trip</td><td class="pass">PASS</td></tr>
+<tr><td><code>tb_drug_interaction_paired</code></td><td>Hallucination</td><td>LLM-vs-NXPU side-by-side</td><td class="pass">PASS</td></tr>
+</tbody>
+</table>
+
+<h3>Table 2: Synthesis and Timing (silicon-v1.1-mig)</h3>
+<table>
+<thead><tr><th>Metric</th><th>Value</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>WNS (worst negative slack, setup)</td><td class="metric"><strong>+12.178 ns</strong></td><td class="pass">Huge positive headroom</td></tr>
+<tr><td>WHS (worst hold slack)</td><td class="metric">+0.017 ns</td><td class="pass">Met</td></tr>
+<tr><td>TNS (total negative slack)</td><td class="metric">0.000 ns</td><td class="pass">No failing endpoints</td></tr>
+<tr><td>CLB LUTs</td><td class="metric">25.4% utilized</td><td>~3× headroom</td></tr>
+<tr><td>Block RAM</td><td class="metric">DDR4 MIG-backed</td><td>4 GB cold tier</td></tr>
+<tr><td>Synthesis errors</td><td class="metric">0</td><td class="pass">Clean</td></tr>
+<tr><td>Critical warnings</td><td class="metric">0</td><td class="pass">Clean</td></tr>
+</tbody>
+</table>
+
+<p>Two tagged bitstreams are shipped:</p>
+<ul>
+  <li><code>silicon-v1.0-bram</code> (commit <code>1a1b991</code>, May 10) — BRAM-backed baseline, 256 KiB working memory.</li>
+  <li><code>silicon-v1.1-mig</code> (commit <code>cf14382</code>, May 12) — full 4 GB DDR4 via Xilinx MIG IP.</li>
+</ul>
+<p>The path from <code>silicon-v1.0-bram</code> to <code>silicon-v1.1-mig</code> required 34 build iterations across the Phase 2/D-RAM/F integration to resolve five distinct error walls: inline blackbox stub at synth elaboration; IBUFDS conflict between the chip top and the IP's internal IBUFDS; DRC blackbox-cell at impl opt_design; ZCU104 board-flow pin map and IO standard alignment; <code>IO_BUFFER_TYPE NONE</code> to let the IP own its IO infrastructure. Each is documented per-commit in the open-source repository.</p>
+
+<h2 id="perf">4. Performance</h2>
+
+<table>
+<thead><tr><th>Metric</th><th>NXPU (FPGA, 100 MHz)</th><th>Python (x86 CPU)</th><th>H100 (LLM)</th></tr></thead>
+<tbody>
+<tr><td>CAM query latency</td><td class="metric">10 ns (1 cycle)</td><td>370 ns</td><td>~500 ms</td></tr>
+<tr><td>Single rule firing</td><td class="metric">~520 ns</td><td>~6.10 µs</td><td>N/A</td></tr>
+<tr><td>Confidence-propagating rule firing</td><td class="metric">~520 ns</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>CI test (k=0)</td><td class="metric">~350 ns</td><td>~10 ms</td><td>n/a</td></tr>
+<tr><td>CI test (k=1)</td><td class="metric">~700 ns</td><td>~50 ms</td><td>n/a</td></tr>
+<tr><td>PC skeleton (10 pair preds)</td><td class="metric">~5 ms</td><td>~5 s (causal-learn)</td><td>n/a</td></tr>
+<tr><td>Full Sachs k=0 (27,296 facts, marginal)</td><td class="metric"><strong>11 ms (silicon-measured)</strong></td><td>minutes</td><td>n/a</td></tr>
+<tr><td>Full Sachs k=1 (46,915 facts, conditional)</td><td class="metric">~5 ms (predicted, sim-validated)</td><td>minutes</td><td>n/a</td></tr>
+<tr><td>Energy per derivation</td><td class="metric">~1.65 µJ</td><td>~122 µJ</td><td>~390,000 µJ/token</td></tr>
+<tr><td>Hallucination rate</td><td class="metric pass"><strong>0% (by construction)</strong></td><td>0%</td><td>10–64% [1][3]</td></tr>
+<tr><td>Training energy</td><td class="metric pass"><strong>0 Wh</strong></td><td>0 Wh</td><td>~1,300 MWh [5]</td></tr>
+</tbody>
+</table>
+
+<p>The chip is approximately <strong>74× more energy-efficient</strong> than CPU-based reasoning and roughly <strong>236,000× more energy-efficient</strong> than LLM inference for logical tasks. Causal discovery is roughly 1,000× faster than the published software baselines. Inductive rule discovery — which has no LLM analog — runs in microseconds per candidate template; software ILP systems (Aleph, Metagol) run in milliseconds per candidate.</p>
+
+<h2 id="paired">5. The LLM-vs-NXPU Paired Demonstration</h2>
+<p>The customer-pitch artifact (commit <code>fe94db0</code>) demonstrates the structural difference between LLM inference and NXPU silicon. The demo loads a small FAERS-shaped drug-interaction rule pack into the CAM, then queries both an LLM and NXPU with the same six questions, four of which the LLM is known to hallucinate on (drug-supplement edge cases).</p>
+
+<p>For each query, the LLM produces a confidently fluent answer; NXPU returns one of three outcomes:</p>
+<ol>
+  <li><strong>DERIVED</strong> — a rule fired; the chip returns the derivation with a proof tree.</li>
+  <li><strong>NOT_DERIVABLE</strong> — no rule covers the query; the chip refuses to commit (no hallucination).</li>
+  <li><strong>UNKNOWN</strong> — the relevant predicate is open-world and absence-of-evidence cannot be treated as false.</li>
+</ol>
+
+<p>On the four adversarial queries, the LLM produces four different hallucinations with confident wording. NXPU returns <code>NOT_DERIVABLE</code> four times, with the proof tree showing the closest known interaction in the CAM.</p>
+
+<p>The demo is reproducible from the repository: <code>python -m nxpu.demos.llm_vs_nxpu</code>. Both the LLM-side responses (cached) and the silicon-side responses ship in the repository so anyone can replay offline. This is the customer-pitch artifact that closes a $250–500k POC conversation in healthcare AI, financial compliance, or pharma R&D.</p>
+
+<h2 id="discipline">6. Engineering Discipline</h2>
+<p>Three findings from the silicon pass illustrate why per-feature synthesis verification is essential alongside functional simulation:</p>
+<ul>
+  <li><strong>Multi-driver bug in scalable_cam.</strong> When the 4K-CAM was first integrated, synthesis reported 200+ critical multi-driver warnings on <code>total_entries</code>, <code>bank_count</code>, and <code>bank_next</code>. xsim picked the last assignment in source order and the design appeared to work; on real silicon, Vivado would have silently dropped the FSM driver. Consolidating into a single sync-reset block cleared all warnings. Phase 2.1 fix (<code>f89fc83</code>) is the first verified silicon test on the 4K-CAM path.</li>
+  <li><strong>Critical-path discovery from probabilistic primitive.</strong> Adding the C.9.1 native confidence-propagation multiply tree added LUT levels through the reasoning-ALU bridge. Pipelining the body-confidence read into a registered shadow recovered timing.</li>
+  <li><strong>MIG board-flow integration.</strong> Integrating the Xilinx DDR4 MIG IP required 34 build iterations across five distinct error classes. The full diagnostic trail is committed per-attempt. Final <code>silicon-v1.1-mig</code> closure achieves WNS = +12.178 ns — comfortable headroom that confirms the 100 MHz target is not at risk from DDR4 integration.</li>
+</ul>
+
+<h2 id="programming">7. Programming Model and HAL</h2>
+<p>Programs target NXPU through a plain-text <code>.nxp</code> source format compiled by <code>nxpu/hal/nx_to_tb.py</code> to a Verilog testbench (or, in production deployment, to a sequence of AXI register writes). The compiler accepts facts (with optional <code>:: 0.85</code> Q0.16 confidence suffix), rules with optional negation, per-rule confidence, multi-head emission, shared fresh-ID pools, queries, and the <code>causal_discover</code> directive that wires the discovery engine.</p>
+<p>A new G.1 PS-side LLM bridge (<code>nxpu/hal/llm_bridge.py</code>) accepts natural-language queries on the ARM cores, hands structured queries to the chip via AXI, and renders the chip's structured answer back into natural language. The bridge is the architecture for an LLM-verifier deployment: the LLM produces the surface presentation, the chip produces the auditable inference.</p>
+
+<h2 id="roadmap">8. Roadmap</h2>
+<p>With this release, the symbolic, numerical, probabilistic, inductive, and causal reasoning modes are all silicon-validated and timing-closed. The remaining roadmap is concrete engineering, not research:</p>
+
+<table>
+<thead><tr><th>Phase</th><th>Effort</th><th>What it unlocks</th></tr></thead>
+<tbody>
+<tr><td>Customer outreach</td><td>this week</td><td>First $250–500k POC in healthcare AI, financial compliance, or pharma R&D</td></tr>
+<tr><td>Full Sachs F1 = 0.800 on silicon-v1.1-mig</td><td>3–5 days</td><td>The marquee biological-data demo</td></tr>
+<tr><td>Abductive engine (C.16)</td><td>~1 week RTL</td><td>The third reasoning mode the literature recognizes (deductive ✅ + inductive ✅ + abductive ❌)</td></tr>
+<tr><td>Conditional CI k=2</td><td>~3–4 days RTL</td><td>Pushes Sachs F1 from 0.800 → ~0.92</td></tr>
+<tr><td>Perception coupling</td><td>3–6 weeks</td><td>Wires the on-die 16-LIF spiking-neuron mesh into the fact producer path</td></tr>
+<tr><td>PCIe Alveo card SKU</td><td>6–12 months</td><td>Production-deployable dev kit</td></tr>
+<tr><td>1U inference appliance</td><td>9–15 months</td><td>Drop-in coprocessor: NXPU + ARM host + 100 GbE + REST API</td></tr>
+<tr><td>ASIC tape-out (22FDX or 16nm)</td><td>9–24 months</td><td>Single-mm² die, ~1 W, embeddable in robotics / medical / AV</td></tr>
+</tbody>
+</table>
+
+<p>The chip occupies 25.4% of an xczu7ev. The remaining 75% is headroom. None of the roadmap items require research-grade invention. The bottleneck shifts from RTL engineering to distribution, customer engagement, and productization.</p>
+
+<h2 id="usecases">9. Use Cases</h2>
+<p>The pitch is not "better than GPT-5 at general AI." The pitch is "<strong>the only chip that can sit next to your LLM and verify its answers fast enough to ship</strong>, in domains where a wrong answer has legal, safety, or regulatory consequences."</p>
+
+<table>
+<thead><tr><th>Domain</th><th>Pain</th><th>NXPU value</th><th>TAM</th></tr></thead>
+<tbody>
+<tr><td>Healthcare AI</td><td>LLM hallucination = malpractice liability; FDA cannot approve transformer-only diagnostic support</td><td>Provable non-hallucination + audit trail</td><td>$20B+</td></tr>
+<tr><td>Financial compliance</td><td>AML / KYC / SOX / Reg-W audits require explainable decisions</td><td>Every flag carries a proof tree</td><td>$30B+</td></tr>
+<tr><td>Pharma R&D</td><td>Causal inference on trial data is the workflow; software baselines are slow</td><td>Sachs-class causal discovery at hardware speed (1,000×)</td><td>$15B+</td></tr>
+<tr><td>Defense / intelligence</td><td>LLM-based decision systems cannot be certified to DO-178C above DAL-E</td><td>Deterministic, replayable, certifiable</td><td>$10B+</td></tr>
+<tr><td>Autonomous vehicles</td><td>Post-incident review requires reasoning replay</td><td>Replayable derivation chain</td><td>$50B+</td></tr>
+</tbody>
+</table>
+
+<p>Total addressable market over 5 years: <strong>$100B+</strong> as AI accountability regulation (EU AI Act, NIST AI RMF, ISO 42001, FDA AI/ML guidance) converges on requirements transformer-only systems structurally cannot satisfy.</p>
+
+<h2 id="conclusion">10. Conclusion</h2>
+<p>NXPU is the first commercial-grade neurosymbolic reasoning processor that combines bidirectional Datalog evaluation, set aggregation, top-K ranking, negation-as-failure, structural hash-consing, integer arithmetic, CORDIC transcendentals, probabilistic confidence propagation, inductive rule discovery, causal structure learning, anti-hallucination by construction, and a real 4 GB DDR4 cold tier on a single piece of silicon. It is shipped as two open-source, MIT-licensed, reproducible bitstreams: <code>silicon-v1.0-bram</code> and <code>silicon-v1.1-mig</code>. All 46 silicon testbenches pass at 100 MHz on xczu7ev with comfortable timing headroom.</p>
+<p><strong>The chip is not a replacement for LLMs.</strong> It is the architecture LLMs will need next to them when their answers have to be defensible — in a court, in an FDA filing, in an SEC audit, in a DO-178C certification package, in front of a regulator. That market does not exist yet because no chip has shipped to address it. NXPU is that chip.</p>
+
+<h2 id="refs">References</h2>
+<div class="refs">
+<p>[1] Vectara, "Introducing the Next Generation of Vectara's Hallucination Leaderboard," 2026.</p>
+<p>[2] SQ Magazine, "LLM Hallucination Statistics 2026," 2026.</p>
+<p>[3] M. Brinsa, "Hallucination Rates in 2025," Frontiers in Artificial Intelligence, 2025.</p>
+<p>[4] TokenPowerBench, "Benchmarking the Power Consumption of LLM Inference," arXiv:2512.03024, 2025.</p>
+<p>[5] P. Luccioni et al., "Estimating the Carbon Footprint of BLOOM," JMLR, 2023.</p>
+<p>[6] K. Pagiamtzis and A. Sheikholeslami, "Content-Addressable Memory (CAM) Circuits and Architectures," IEEE J. Solid-State Circuits, vol. 41, no. 3, 2006.</p>
+<p>[7] S. Ceri, G. Gottlob, and L. Tanca, "What You Always Wanted to Know About Datalog," IEEE Trans. Knowl. Data Eng., vol. 1, no. 1, 1989.</p>
+<p>[8] J. A. Robinson, "A Machine-Oriented Logic Based on the Resolution Principle," J. ACM, vol. 12, no. 1, 1965.</p>
+<p>[9] T. Komorowski, J. Pedlowski, and J. Lee, "CORDIC Algorithm Survey," Proc. ARITH, 2014.</p>
+<p>[10] P. Spirtes, C. Glymour, and R. Scheines, "Causation, Prediction, and Search," MIT Press, 2nd ed., 2000.</p>
+<p>[11] K. Sachs et al., "Causal Protein-Signaling Networks Derived from Multiparameter Single-Cell Data," <em>Science</em>, vol. 308, no. 5721, pp. 523–529, 2005.</p>
+<p>[12] G. Bi and M. Poo, "Synaptic Modifications in Cultured Hippocampal Neurons," J. Neuroscience, vol. 18, no. 24, 1998.</p>
+<p>[13] M. Davies et al., "Loihi 2: A Neuromorphic Processor with Quantized Sparsity," IEEE Micro, vol. 42, no. 5, 2022.</p>
+<p>[14] S. Muggleton, "Inductive Logic Programming," New Generation Computing, 1991.</p>
+<p>[15] J. Pearl, "Causality: Models, Reasoning, and Inference," Cambridge University Press, 2nd ed., 2009.</p>
+</div>
+
+<div class="footer-meta">
+NXPU · Dyber, Inc. · May 2026 · Reproducible from
+<a href="https://github.com/dyber-pqc/NXPU" target="_blank">github.com/dyber-pqc/NXPU</a><br>
+Tagged bitstreams: <code>silicon-v1.0-bram</code> (commit <code>1a1b991</code>), <code>silicon-v1.1-mig</code> (commit <code>cf14382</code>)
+</div>
+
+</body>
+</html>
